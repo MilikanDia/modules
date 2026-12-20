@@ -1,0 +1,93 @@
+{
+    "homo_sapiens - scrnaseq - csv": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.adjacencies.csv:md5,76e986b43b804792f790730bfd7de40e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "PYSCENIC_GRN",
+                        "pyscenic",
+                        "0.12.1"
+                    ]
+                ],
+                "grn": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.adjacencies.csv:md5,76e986b43b804792f790730bfd7de40e"
+                    ]
+                ],
+                "versions_pyscenic": [
+                    [
+                        "PYSCENIC_GRN",
+                        "pyscenic",
+                        "0.12.1"
+                    ]
+                ]
+            },
+            {
+                "versions_pyscenic": [
+                    [
+                        "PYSCENIC_GRN",
+                        "pyscenic",
+                        "0.12.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-20T20:52:16.050236",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.3"
+        }
+    },
+    "homo_sapiens - scrnaseq - csv - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.adjacencies.csv:md5,49513aecccfe02a92eef6b651c299900"
+                    ]
+                ],
+                "1": [
+                    [
+                        "PYSCENIC_GRN",
+                        "pyscenic",
+                        "0.12.1"
+                    ]
+                ],
+                "grn": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.adjacencies.csv:md5,49513aecccfe02a92eef6b651c299900"
+                    ]
+                ],
+                "versions_pyscenic": [
+                    [
+                        "PYSCENIC_GRN",
+                        "pyscenic",
+                        "0.12.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-20T20:31:20.137261",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.3"
+        }
+    }
+}

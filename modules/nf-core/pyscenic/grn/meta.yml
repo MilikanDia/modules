@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "pyscenic_grn"
+description: >-
+  Infer gene regulatory network co-expression modules (TF-target adjacencies) from single-cell expression data using
+  pySCENIC
+keywords:
+  - single-cell
+  - scrna-seq
+  - grn
+  - gene-regulatory-network
+  - transcription-factors
+  - co-expression
+  - pyscenic
+tools:
+  - "pyscenic":
+      description: >-
+        Python implementation of the SCENIC pipeline for transcription factor and gene regulatory network inference from
+        single-cell transcriptomics experiments.
+      homepage: "https://scenic.aertslab.org"
+      documentation: "https://pyscenic.readthedocs.io"
+      tool_dev_url: "https://github.com/aertslab/pySCENIC"
+      doi: "10.1038/s41596-020-0336-2"
+      licence: ["GPL-3.0-or-later"]
+      identifier: ""
+
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - exp:
+        type: file
+        description: >-
+          Expression matrix file (cells x genes for CSV, TSV, or H5AD; genes x cells for Loom). Use `--transpose` via
+          `ext.args` if the matrix orientation is transposed.
+        pattern: "*.{csv,tsv,loom,h5ad}"
+        ontologies:
+          - edam: "http://edamontology.org/format_3752" # CSV
+          - edam: "http://edamontology.org/format_3475" # TSV
+          - edam: "http://edamontology.org/format_3590" # HDF5
+  - tfs:
+      type: file
+      description: Plain text file listing transcription factor gene names, one per line
+      pattern: "*.txt"
+      ontologies:
+        - edam: "http://edamontology.org/format_2330" # Textual format
+
+output:
+  grn:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - "*.adjacencies.csv":
+          type: file
+          description: >-
+            Table of inferred transcription factor to target gene co-expression adjacencies with importance scores (TF,
+            target, importance)
+          pattern: "*.adjacencies.csv"
+          ontologies:
+            - edam: "http://edamontology.org/format_3752" # CSV
+  versions_pyscenic:
+    - - "${task.process}":
+          type: string
+          description: The name of the process
+      - "pyscenic":
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import importlib.metadata; print(importlib.metadata.version(''pyscenic''))"':
+          type: eval
+          description: The expression to obtain the version of the tool
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pyscenic:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import importlib.metadata; print(importlib.metadata.version(''pyscenic''))"':
+          type: eval
+          description: The expression to obtain the version of the tool
+
+authors:
+  - "@MilikanDia"
+maintainers:
+  - "@MilikanDia"
