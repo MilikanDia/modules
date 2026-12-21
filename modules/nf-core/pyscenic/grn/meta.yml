@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "pyscenic_grn"
 description: >-
   Infer gene regulatory network co-expression modules (TF-target adjacencies) from single-cell expression data using
@@ -20,7 +19,8 @@ tools:
       documentation: "https://pyscenic.readthedocs.io"
       tool_dev_url: "https://github.com/aertslab/pySCENIC"
       doi: "10.1038/s41596-020-0336-2"
-      licence: ["GPL-3.0-or-later"]
+      licence:
+        - "GPL-3.0-or-later"
       identifier: ""
 
 input:
@@ -34,11 +34,11 @@ input:
         description: >-
           Expression matrix file (cells x genes for CSV, TSV, or H5AD; genes x cells for Loom). Use `--transpose` via
           `ext.args` if the matrix orientation is transposed.
-        pattern: "*.{csv,tsv,loom,h5ad}"
+        pattern: "*.{csv,tsv,loom}"
         ontologies:
           - edam: "http://edamontology.org/format_3752" # CSV
           - edam: "http://edamontology.org/format_3475" # TSV
-          - edam: "http://edamontology.org/format_3590" # HDF5
+          - edam: http://edamontology.org/format_3913 # Loom
   - tfs:
       type: file
       description: Plain text file listing transcription factor gene names, one per line
@@ -74,10 +74,10 @@ output:
 
 topics:
   versions:
-    - - ${task.process}:
+    - - "${task.process}":
           type: string
           description: The name of the process
-      - pyscenic:
+      - "pyscenic":
           type: string
           description: The name of the tool
       - 'python3 -c "import importlib.metadata; print(importlib.metadata.version(''pyscenic''))"':
@@ -88,3 +88,27 @@ authors:
   - "@MilikanDia"
 maintainers:
   - "@MilikanDia"
+containers:
+  docker:
+    linux/arm64:
+      name: community.wave.seqera.io/library/pyscenic_pandas_python_setuptools:61ba5881b010a5fa
+      build_id: bd-61ba5881b010a5fa_1
+      scan_id: sc-625bc976f1eea1ab_1
+    linux/amd64:
+      name: community.wave.seqera.io/library/pyscenic_pandas_python_setuptools:e9022a5b31d59b51
+      build_id: bd-e9022a5b31d59b51_1
+      scan_id: sc-6c2de0470d42296f_1
+  singularity:
+    linux/arm64:
+      name: oras://community.wave.seqera.io/library/pyscenic_pandas_python_setuptools:4746fb095e38885a
+      build_id: bd-4746fb095e38885a_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/0f/0f848208b7099593af8975ed949586645df7983564c8e4d1e5243e3802d296c1/data
+    linux/amd64:
+      name: oras://community.wave.seqera.io/library/pyscenic_pandas_python_setuptools:5fe2f102b964a274
+      build_id: bd-5fe2f102b964a274_1
+      https: https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c3/c323a4a070c36edfd3ac96a2b2ac91716e3f58593c12e69ecda2887599f065c0/data
+  conda:
+    linux/amd64:
+      lock_file: modules/nf-core/pyscenic/grn/.conda-lock/linux_amd64-bd-e9022a5b31d59b51_1.txt
+    linux/arm64:
+      lock_file: modules/nf-core/pyscenic/grn/.conda-lock/linux_arm64-bd-61ba5881b010a5fa_1.txt

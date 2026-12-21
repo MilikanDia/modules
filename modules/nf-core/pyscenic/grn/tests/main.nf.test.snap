@@ -7,7 +7,7 @@
                         {
                             "id": "test"
                         },
-                        "test.adjacencies.csv:md5,76e986b43b804792f790730bfd7de40e"
+                        "test.adjacencies.csv:md5,02388d06e61631a2e6b7e77aa58960f9"
                     ]
                 ],
                 "1": [
@@ -22,7 +22,7 @@
                         {
                             "id": "test"
                         },
-                        "test.adjacencies.csv:md5,76e986b43b804792f790730bfd7de40e"
+                        "test.adjacencies.csv:md5,02388d06e61631a2e6b7e77aa58960f9"
                     ]
                 ],
                 "versions_pyscenic": [
@@ -43,10 +43,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-20T20:52:16.050236",
+        "timestamp": "2026-12-21T21:12:52.392792383",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.10.8"
         }
     },
     "homo_sapiens - scrnaseq - csv - stub": {

@@ -3,9 +3,9 @@ process PYSCENIC_GRN {
     label 'process_high'
 
     conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/f7/f71fd245fa75768364f5e8535009ba7b2f6e63e44f6320fa8218c52f1ac96cb9/data':
-        'community.wave.seqera.io/library/pyscenic_pandas_python_setuptools:f3cf824273be1e3c' }"
+    container "${workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container
+        ? 'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/c3/c323a4a070c36edfd3ac96a2b2ac91716e3f58593c12e69ecda2887599f065c0/data'
+        : 'community.wave.seqera.io/library/pyscenic_pandas_python_setuptools:e9022a5b31d59b51'}"
 
     input:
     tuple val(meta), path(exp)
